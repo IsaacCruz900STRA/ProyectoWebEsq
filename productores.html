@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OaxacaMarket — Productores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-barro: #c2593b;
+            --color-agave: #5a7d5c;
+        }
+        .bg-barro  { background-color: var(--color-barro) !important; }
+        .bg-agave  { background-color: var(--color-agave) !important; }
+        .text-barro { color: var(--color-barro) !important; }
+        .btn-barro {
+            background-color: var(--color-barro);
+            border-color: var(--color-barro);
+            color: #fff;
+        }
+        .btn-barro:hover {
+            background-color: #a84830;
+            border-color: #a84830;
+            color: #fff;
+        }
+        .btn-outline-barro {
+            border-color: var(--color-barro);
+            color: var(--color-barro);
+        }
+        .btn-outline-barro:hover {
+            background-color: var(--color-barro);
+            color: #fff;
+        }
+        .btn-agave {
+            background-color: var(--color-agave);
+            border-color: var(--color-agave);
+            color: #fff;
+        }
+        .btn-agave:hover {
+            background-color: #486449;
+            border-color: #486449;
+            color: #fff;
+        }
+
+        figure { position: relative; margin: 0; }
+        figure figcaption {
+            position: absolute;
+            bottom: .6rem;
+            left: .6rem;
+        }
+        figure span.verificado {
+            position: absolute;
+            top: .6rem;
+            right: .6rem;
+        }
+
+        article.card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(0,0,0,.15) !important;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .page-item.active .page-link {
+            background-color: var(--color-barro);
+            border-color: var(--color-barro);
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand navbar-dark bg-barro shadow">
+        <section class="container">
+            <a class="navbar-brand fw-bold" href="#">OaxacaMarket</a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="principal.html">Catálogo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="productores.html">Productores</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="crud.html">Agregar</a>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link text-light">Usuario</span>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-warning" href="index.html">Cerrar Sesión</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="pago.html">🛒 (0)</a>
+                </li>
+            </ul>
+        </section>
+    </nav>
+
+    <header class="bg-agave text-white text-center py-5">
+        <section class="container">
+            <h1 class="display-5 fw-bold">Nuestros Artesanos</h1>
+            <p class="lead text-white-50">Conoce a las familias y comunidades que dan vida a cada producto. Comercio justo, tradición viva.</p>
+        </section>
+    </header>
+
+    <section class="bg-light border-bottom py-3">
+        <section class="container">
+            <form action="#" class="d-flex" role="search">
+                <input
+                    type="search"
+                    class="form-control rounded-start-pill"
+                    placeholder="Buscar artesano, comunidad o especialidad…"
+                    aria-label="Buscar artesano"
+                >
+                <button type="submit" class="btn btn-barro rounded-end-pill px-4">Buscar</button>
+            </form>
+        </section>
+    </section>
+
+    <nav class="bg-white border-bottom py-2 overflow-auto" aria-label="Filtrar por especialidad">
+        <section class="container text-nowrap">
+            <a href="#" class="btn btn-sm btn-agave rounded-pill me-1">Todos</a>
+            <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Textiles</a>
+            <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Mezcal</a>
+            <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Cerámica</a>
+            <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Joyería</a>
+            <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Alimentos</a>
+            <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Madera</a>
+        </section>
+    </nav>
+
+    <main class="container my-4">
+
+        <p class="text-muted small mb-3">Mostrando <strong>2 artesanos</strong> de la red OaxacaMarket</p>
+
+        <section class="row g-4">
+
+            <section class="col-sm-6 col-lg-4">
+                <article class="card h-100 border-0 shadow-sm">
+                    <figure>
+                        <img
+                            class="card-img-top"
+                            alt="Don Rufino con mezcal"
+                            style="height:200px; object-fit:cover;"
+                        >
+                        <figcaption>
+                            <span class="badge bg-barro">Mezcal</span>
+                        </figcaption>
+                    </figure>
+                    <section class="card-body d-flex flex-column">
+                        <h2 class="card-title h6 fw-bold">Don Rufino Méndez</h2>
+                        <p class="text-muted small mb-2">📍 Tlacolula de Matamoros, Oaxaca</p>
+                        <p class="card-text small text-secondary flex-grow-1">
+                            Maestro mezcalero con 35 años de experiencia. Destila en olla de barro con maguey espadín y tobalá cultivado en sus tierras. Proceso artesanal certificado por el COMERCAM.
+                        </p>
+                        <section class="row row-cols-3 g-1 mb-3 text-center">
+                            <section class="col">
+                                <span class="d-block border rounded p-1 small bg-light">
+                                    <strong class="d-block text-barro">12</strong>Productos
+                                </span>
+                            </section>
+                            <section class="col">
+                                <span class="d-block border rounded p-1 small bg-light">
+                                    <strong class="d-block text-barro">4.8 ★</strong>Calificación
+                                </span>
+                            </section>
+                            <section class="col">
+                                <span class="d-block border rounded p-1 small bg-light">
+                                    <strong class="d-block text-barro">5 años</strong>En red
+                                </span>
+                            </section>
+                        </section>
+                        <footer class="d-flex gap-2">
+                            <a href="#" class="btn btn-agave btn-sm rounded-pill flex-fill">Ver perfil</a>
+                            <a href="#" class="btn btn-outline-barro btn-sm rounded-pill flex-fill">Contactar</a>
+                        </footer>
+                    </section>
+                </article>
+            </section>
+
+            <section class="col-sm-6 col-lg-4">
+                <article class="card h-100 border-0 shadow-sm">
+                    <figure>
+                        <img
+                            class="card-img-top"
+                            alt="Doña Catalina con barro negro"
+                            style="height:200px; object-fit:cover;"
+                        >
+                        <figcaption>
+                            <span class="badge bg-barro">Cerámica</span>
+                        </figcaption>
+                    </figure>
+                    <section class="card-body d-flex flex-column">
+                        <h2 class="card-title h6 fw-bold">Doña Catalina García</h2>
+                        <p class="text-muted small mb-2">📍 San Bartolo Coyotepec, Oaxaca</p>
+                        <p class="card-text small text-secondary flex-grow-1">
+                            Maestra alfarera reconocida internacionalmente. Heredera de la técnica del barro negro pulido sin torno, declarada Patrimonio Cultural por la UNESCO. Sus piezas viajan a más de 20 países.
+                        </p>
+                        <section class="row row-cols-3 g-1 mb-3 text-center">
+                            <section class="col">
+                                <span class="d-block border rounded p-1 small bg-light">
+                                    <strong class="d-block text-barro">28</strong>Productos
+                                </span>
+                            </section>
+                            <section class="col">
+                                <span class="d-block border rounded p-1 small bg-light">
+                                    <strong class="d-block text-barro">5.0 ★</strong>Calificación
+                                </span>
+                            </section>
+                            <section class="col">
+                                <span class="d-block border rounded p-1 small bg-light">
+                                    <strong class="d-block text-barro">10 años</strong>En red
+                                </span>
+                            </section>
+                        </section>
+                        <footer class="d-flex gap-2">
+                            <a href="#" class="btn btn-agave btn-sm rounded-pill flex-fill">Ver perfil</a>
+                            <a href="#" class="btn btn-outline-barro btn-sm rounded-pill flex-fill">Contactar</a>
+                        </footer>
+                    </section>
+                </article>
+            </section>
+
+        </section>
+
+        <nav class="d-flex justify-content-center my-4" aria-label="Navegación de páginas">
+            <ul class="pagination">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">‹ Anterior</a>
+                </li>
+                <li class="page-item active" aria-current="page">
+                    <a class="page-link" href="#">1</a>
+                </li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Siguiente ›</a>
+                </li>
+            </ul>
+        </nav>
+
+    </main>
+
+    <section class="bg-barro text-white text-center py-5">
+        <section class="container">
+            <h2 class="fw-bold mb-2">¿Eres artesano oaxaqueño?</h2>
+            <p class="text-white-50 mb-4">Únete a nuestra red y lleva tus productos al mundo. Sin intermediarios, comercio justo garantizado.</p>
+        </section>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <p class="mb-0">&copy; 2026 OaxacaMarket - Comercialización Local</p>
+        <small>Oaxaca de Juárez, Oaxaca.</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

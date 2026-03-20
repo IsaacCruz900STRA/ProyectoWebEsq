@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar — OaxacaMarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-barro: #c2593b;
+            --color-agave: #5a7d5c;
+        }
+
+        .bg-barro  { background-color: var(--color-barro) !important; }
+        .bg-agave  { background-color: var(--color-agave) !important; }
+        .text-barro { color: var(--color-barro) !important; }
+
+        .btn-barro {
+            background-color: var(--color-barro);
+            border-color: var(--color-barro);
+            color: #fff;
+        }
+        .btn-barro:hover {
+            background-color: #a84830;
+            border-color: #a84830;
+            color: #fff;
+        }
+        .btn-outline-barro {
+            border-color: var(--color-barro);
+            color: var(--color-barro);
+        }
+        .btn-outline-barro:hover {
+            background-color: var(--color-barro);
+            color: #fff;
+        }
+        .btn-agave {
+            background-color: var(--color-agave);
+            border-color: var(--color-agave);
+            color: #fff;
+        }
+        .btn-agave:hover {
+            background-color: #486449;
+            border-color: #486449;
+            color: #fff;
+        }
+
+        .admin-table thead {
+            background-color: var(--color-barro);
+            color: #fff;
+        }
+        .admin-table tbody tr:hover {
+            background-color: #fdf2ef;
+            transition: background .15s;
+        }
+        .admin-table td, .admin-table th { vertical-align: middle; }
+
+        .modal-header.barro { background: var(--color-barro); color: #fff; }
+        .modal-header.agave { background: var(--color-agave); color: #fff; }
+        .modal-header .btn-close { filter: invert(1); }
+
+        .page-item.active .page-link {
+            background-color: var(--color-barro);
+            border-color: var(--color-barro);
+        }
+
+        .badge-cat {
+            font-size: .72rem;
+            font-weight: 500;
+            border-radius: 2rem;
+            padding: .25em .7em;
+        }
+
+        article.card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(0,0,0,.15) !important;
+            transition: transform .2s, box-shadow .2s;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand navbar-dark bg-barro shadow">
+        <section class="container">
+            <a class="navbar-brand fw-bold" href="#">OaxacaMarket</a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="principal.html">Catálogo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="productores.html">Productores</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="crud.html">Agregar</a>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link text-light">Usuario</span>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-warning" href="index.html">Cerrar Sesión</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="pago.html">🛒 (0)</a>
+                </li>
+            </ul>
+        </section>
+    </nav>
+
+    <header class="bg-agave text-white text-center py-5">
+        <section class="container">
+            <h1 class="display-5 fw-bold">Agregar Contenido</h1>
+            <p class="lead text-white-50">Gestiona los artículos y artesanos de la red OaxacaMarket.</p>
+        </section>
+    </header>
+
+    <nav class="bg-white border-bottom py-2 overflow-auto" aria-label="Secciones">
+        <section class="container">
+            <ul class="nav nav-tabs border-0 gap-1" id="adminTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button
+                        class="nav-link active fw-semibold"
+                        id="tab-articulos"
+                        data-bs-toggle="tab"
+                        data-bs-target="#panel-articulos"
+                        type="button"
+                        role="tab"
+                    >
+                         Artículos
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button
+                        class="nav-link fw-semibold"
+                        id="tab-artesanos"
+                        data-bs-toggle="tab"
+                        data-bs-target="#panel-artesanos"
+                        type="button"
+                        role="tab"
+                    >
+                         Artesanos
+                    </button>
+                </li>
+            </ul>
+        </section>
+    </nav>
+
+    <main class="container my-4">
+        <div class="tab-content" id="adminTabsContent">
+
+            <div class="tab-pane fade show active" id="panel-articulos" role="tabpanel">
+
+                <section class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+                    <p class="text-muted small mb-0">Mostrando <strong>6 artículos</strong> en el catálogo</p>
+                    <section class="d-flex gap-2 flex-wrap">
+                        <form class="d-flex" role="search">
+                            <input
+                                type="search"
+                                class="form-control form-control-sm rounded-start-pill"
+                                placeholder="Buscar artículo…"
+                                aria-label="Buscar artículo"
+                            >
+                            <button type="submit" class="btn btn-sm btn-barro rounded-end-pill px-3">Buscar</button>
+                        </form>
+                        <button
+                            class="btn btn-barro btn-sm rounded-pill"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalNuevoArticulo"
+                        >
+                            + Agregar Artículo
+                        </button>
+                    </section>
+                </section>
+
+                <nav class="mb-3 text-nowrap overflow-auto" aria-label="Filtrar por categoría">
+                    <a href="#" class="btn btn-sm btn-agave rounded-pill me-1">Todos</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Textiles</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Mezcal</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Cerámica</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Joyería</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Alimentos</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Madera</a>
+                </nav>
+
+                <section class="bg-white rounded shadow-sm border p-3">
+                    <section class="table-responsive">
+                        <table class="table admin-table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Artesano</th>
+                                    <th>Stock</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-muted small">1</td>
+                                    <td>
+                                        <strong>Tapete de Lana Natural</strong><br>
+                                        <span class="text-muted small">Teñido con grana cochinilla.</span>
+                                    </td>
+                                    <td><span class="badge badge-cat bg-success">Textiles</span></td>
+                                    <td class="text-barro fw-bold">$1,500 MXN</td>
+                                    <td>Don Rufino Méndez</td>
+                                    <td><span class="badge bg-success">8</span></td>
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-agave rounded-pill" data-bs-toggle="modal" data-bs-target="#modalEditarArticulo"> Editar</button>
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill ms-1" data-bs-toggle="modal" data-bs-target="#modalEliminar">Eliminar</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted small">2</td>
+                                    <td>
+                                        <strong>Mezcal Artesanal</strong><br>
+                                        <span class="text-muted small">Destilado en olla de barro.</span>
+                                    </td>
+                                    <td><span class="badge badge-cat bg-warning text-dark">Mezcal</span></td>
+                                    <td class="text-barro fw-bold">$850 MXN</td>
+                                    <td>Don Rufino Méndez</td>
+                                    <td><span class="badge bg-success">24</span></td>
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-agave rounded-pill" data-bs-toggle="modal" data-bs-target="#modalEditarArticulo"> Editar</button>
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill ms-1" data-bs-toggle="modal" data-bs-target="#modalEliminar">Eliminar</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted small">3</td>
+                                    <td>
+                                        <strong>Jarra de Barro Negro</strong><br>
+                                        <span class="text-muted small">Técnica zapoteca milenaria.</span>
+                                    </td>
+                                    <td><span class="badge badge-cat bg-secondary">Cerámica</span></td>
+                                    <td class="text-barro fw-bold">$680 MXN</td>
+                                    <td>Doña Catalina García</td>
+                                    <td><span class="badge bg-success">15</span></td>
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-agave rounded-pill" data-bs-toggle="modal" data-bs-target="#modalEditarArticulo"> Editar</button>
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill ms-1" data-bs-toggle="modal" data-bs-target="#modalEliminar">Eliminar</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted small">4</td>
+                                    <td>
+                                        <strong>Aretes de Filigrana</strong><br>
+                                        <span class="text-muted small">Oro 10k, diseño tehuano.</span>
+                                    </td>
+                                    <td><span class="badge badge-cat bg-danger">Joyería</span></td>
+                                    <td class="text-barro fw-bold">$2,200 MXN</td>
+                                    <td>—</td>
+                                    <td><span class="badge bg-danger">3</span></td>
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-agave rounded-pill" data-bs-toggle="modal" data-bs-target="#modalEditarArticulo"> Editar</button>
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill ms-1" data-bs-toggle="modal" data-bs-target="#modalEliminar">Eliminar</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted small">5</td>
+                                    <td>
+                                        <strong>Pasta de Mole Negro</strong><br>
+                                        <span class="text-muted small">30 ingredientes tradicionales.</span>
+                                    </td>
+                                    <td><span class="badge badge-cat bg-info text-dark">Alimentos</span></td>
+                                    <td class="text-barro fw-bold">$320 MXN</td>
+                                    <td>—</td>
+                                    <td><span class="badge bg-success">50</span></td>
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-agave rounded-pill" data-bs-toggle="modal" data-bs-target="#modalEditarArticulo"> Editar</button>
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill ms-1" data-bs-toggle="modal" data-bs-target="#modalEliminar">Eliminar</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted small">6</td>
+                                    <td>
+                                        <strong>Alebrije Jaguar</strong><br>
+                                        <span class="text-muted small">Tallado en madera de copal.</span>
+                                    </td>
+                                    <td><span class="badge badge-cat bg-primary">Madera</span></td>
+                                    <td class="text-barro fw-bold">$1,100 MXN</td>
+                                    <td>—</td>
+                                    <td><span class="badge bg-danger">2</span></td>
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-agave rounded-pill" data-bs-toggle="modal" data-bs-target="#modalEditarArticulo"> Editar</button>
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill ms-1" data-bs-toggle="modal" data-bs-target="#modalEliminar">Eliminar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </section>
+
+                <nav class="d-flex justify-content-center my-4" aria-label="Navegación de páginas">
+                    <ul class="pagination">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">‹ Anterior</a>
+                        </li>
+                        <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Siguiente ›</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <div class="tab-pane fade" id="panel-artesanos" role="tabpanel">
+
+                <section class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+                    <p class="text-muted small mb-0">Mostrando <strong>2 artesanos</strong> en la red</p>
+                    <section class="d-flex gap-2 flex-wrap">
+                        <form class="d-flex" role="search">
+                            <input
+                                type="search"
+                                class="form-control form-control-sm rounded-start-pill"
+                                placeholder="Buscar artesano…"
+                                aria-label="Buscar artesano"
+                            >
+                            <button type="submit" class="btn btn-sm btn-barro rounded-end-pill px-3">Buscar</button>
+                        </form>
+                        <button
+                            class="btn btn-barro btn-sm rounded-pill"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalNuevoArtesano"
+                        >
+                            + Agregar Artesano
+                        </button>
+                    </section>
+                </section>
+
+                <nav class="mb-3 text-nowrap overflow-auto" aria-label="Filtrar por especialidad">
+                    <a href="#" class="btn btn-sm btn-agave rounded-pill me-1">Todos</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Textiles</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Mezcal</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Cerámica</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Joyería</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Alimentos</a>
+                    <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill me-1">Madera</a>
+                </nav>
+
+                <section class="row g-4">
+
+                    <section class="col-sm-6 col-lg-4">
+                        <article class="card h-100 border-0 shadow-sm">
+                            <figure style="position:relative; margin:0;">
+                                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height:200px; font-size:.9rem;">Foto Artesano</div>
+                                <figcaption style="position:absolute; bottom:.6rem; left:.6rem;">
+                                    <span class="badge bg-barro">Mezcal</span>
+                                </figcaption>
+                            </figure>
+                            <section class="card-body d-flex flex-column">
+                                <h2 class="card-title h6 fw-bold">Don Rufino Méndez</h2>
+                                <p class="text-muted small mb-2">📍 Tlacolula de Matamoros, Oaxaca</p>
+                                <p class="card-text small text-secondary flex-grow-1">
+                                    Maestro mezcalero con 35 años de experiencia. Destila en olla de barro con maguey espadín y tobalá.
+                                </p>
+                                <section class="row row-cols-3 g-1 mb-3 text-center">
+                                    <section class="col">
+                                        <span class="d-block border rounded p-1 small bg-light">
+                                            <strong class="d-block text-barro">12</strong>Productos
+                                        </span>
+                                    </section>
+                                    <section class="col">
+                                        <span class="d-block border rounded p-1 small bg-light">
+                                            <strong class="d-block text-barro">4.8 ★</strong>Calificación
+                                        </span>
+                                    </section>
+                                    <section class="col">
+                                        <span class="d-block border rounded p-1 small bg-light">
+                                            <strong class="d-block text-barro">5 años</strong>En red
+                                        </span>
+                                    </section>
+                                </section>
+                                <footer class="d-flex gap-2">
+                                    <button class="btn btn-agave btn-sm rounded-pill flex-fill" data-bs-toggle="modal" data-bs-target="#modalEditarArtesano"> Editar</button>
+                                    <button class="btn btn-outline-barro btn-sm rounded-pill flex-fill" data-bs-toggle="modal" data-bs-target="#modalEliminar"> Eliminar</button>
+                                </footer>
+                            </section>
+                        </article>
+                    </section>
+
+                    <section class="col-sm-6 col-lg-4">
+                        <article class="card h-100 border-0 shadow-sm">
+                            <figure style="position:relative; margin:0;">
+                                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height:200px; font-size:.9rem;">Foto Artesano</div>
+                                <figcaption style="position:absolute; bottom:.6rem; left:.6rem;">
+                                    <span class="badge bg-barro">Cerámica</span>
+                                </figcaption>
+                            </figure>
+                            <section class="card-body d-flex flex-column">
+                                <h2 class="card-title h6 fw-bold">Doña Catalina García</h2>
+                                <p class="text-muted small mb-2">📍 San Bartolo Coyotepec, Oaxaca</p>
+                                <p class="card-text small text-secondary flex-grow-1">
+                                    Maestra alfarera reconocida internacionalmente. Heredera de la técnica del barro negro pulido sin torno.
+                                </p>
+                                <section class="row row-cols-3 g-1 mb-3 text-center">
+                                    <section class="col">
+                                        <span class="d-block border rounded p-1 small bg-light">
+                                            <strong class="d-block text-barro">28</strong>Productos
+                                        </span>
+                                    </section>
+                                    <section class="col">
+                                        <span class="d-block border rounded p-1 small bg-light">
+                                            <strong class="d-block text-barro">5.0 ★</strong>Calificación
+                                        </span>
+                                    </section>
+                                    <section class="col">
+                                        <span class="d-block border rounded p-1 small bg-light">
+                                            <strong class="d-block text-barro">10 años</strong>En red
+                                        </span>
+                                    </section>
+                                </section>
+                                <footer class="d-flex gap-2">
+                                    <button class="btn btn-agave btn-sm rounded-pill flex-fill" data-bs-toggle="modal" data-bs-target="#modalEditarArtesano"> Editar</button>
+                                    <button class="btn btn-outline-barro btn-sm rounded-pill flex-fill" data-bs-toggle="modal" data-bs-target="#modalEliminar"> Eliminar</button>
+                                </footer>
+                            </section>
+                        </article>
+                    </section>
+
+                    <section class="col-sm-6 col-lg-4">
+                        <article
+                            class="card h-100 border-0 shadow-sm text-center d-flex align-items-center justify-content-center"
+                            style="min-height:300px; border: 2px dashed #ccc !important; background:#fafafa; cursor:pointer;"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalNuevoArtesano"
+                        >
+                            <section class="card-body">
+                                <p style="font-size:2.5rem; margin-bottom:.5rem;"></p>
+                                <p class="fw-semibold text-muted mb-0">Agregar Artesano</p>
+                            </section>
+                        </article>
+                    </section>
+
+                </section>
+
+                <nav class="d-flex justify-content-center my-4" aria-label="Navegación de páginas">
+                    <ul class="pagination">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">‹ Anterior</a>
+                        </li>
+                        <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Siguiente ›</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+        </div>
+    </main>
+
+    <section class="bg-barro text-white text-center py-5">
+        <section class="container">
+            <h2 class="fw-bold mb-2">¿Necesitas agregar un nuevo artesano?</h2>
+            <p class="text-white-50 mb-4">Incorpora a nuevos productores a la red y amplía el catálogo de OaxacaMarket.</p>
+            <button
+                class="btn btn-light btn-lg rounded-pill px-5"
+                data-bs-toggle="modal"
+                data-bs-target="#modalNuevoArtesano"
+            >
+                + Agregar Artesano
+            </button>
+        </section>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <p class="mb-0">&copy; 2026 OaxacaMarket - Comercialización Local</p>
+        <small>Oaxaca de Juárez, Oaxaca.</small>
+    </footer>
+
+
+    <div class="modal fade" id="modalNuevoArticulo" tabindex="-1" aria-labelledby="lblNuevoArticulo" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <article class="modal-content">
+                <header class="modal-header barro">
+                    <h5 class="modal-title" id="lblNuevoArticulo"> Agregar Artículo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </header>
+                <section class="modal-body">
+                    <section class="row g-3">
+                        <section class="col-md-8">
+                            <label class="form-label fw-semibold">Nombre del artículo <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Ej. Tapete de Lana Natural">
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Categoría <span class="text-danger">*</span></label>
+                            <select class="form-select">
+                                <option value="">— Seleccionar —</option>
+                                <option>Textiles</option>
+                                <option>Mezcal</option>
+                                <option>Cerámica</option>
+                                <option>Joyería</option>
+                                <option>Alimentos</option>
+                                <option>Madera</option>
+                            </select>
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Precio (MXN) <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" class="form-control" placeholder="0.00" min="0" step="0.01">
+                            </div>
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Stock disponible</label>
+                            <input type="number" class="form-control" placeholder="0" min="0">
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Artesano</label>
+                            <select class="form-select">
+                                <option value="">— Sin asignar —</option>
+                                <option>Don Rufino Méndez</option>
+                                <option>Doña Catalina García</option>
+                            </select>
+                        </section>
+                        <section class="col-12">
+                            <label class="form-label fw-semibold">Descripción</label>
+                            <textarea class="form-control" rows="3" placeholder="Descripción breve del producto…"></textarea>
+                        </section>
+                        <section class="col-12">
+                            <label class="form-label fw-semibold">URL de imagen</label>
+                            <input type="url" class="form-control" placeholder="https://…">
+                        </section>
+                    </section>
+                </section>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-barro btn-sm rounded-pill px-4"> Guardar</button>
+                </footer>
+            </article>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="modalEditarArticulo" tabindex="-1" aria-labelledby="lblEditarArticulo" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <article class="modal-content">
+                <header class="modal-header barro">
+                    <h5 class="modal-title" id="lblEditarArticulo"> Editar Artículo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </header>
+                <section class="modal-body">
+                    <section class="row g-3">
+                        <section class="col-md-8">
+                            <label class="form-label fw-semibold">Nombre del artículo <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" value="Tapete de Lana Natural">
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Categoría <span class="text-danger">*</span></label>
+                            <select class="form-select">
+                                <option value="">— Seleccionar —</option>
+                                <option selected>Textiles</option>
+                                <option>Mezcal</option>
+                                <option>Cerámica</option>
+                                <option>Joyería</option>
+                                <option>Alimentos</option>
+                                <option>Madera</option>
+                            </select>
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Precio (MXN) <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" class="form-control" value="1500">
+                            </div>
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Stock disponible</label>
+                            <input type="number" class="form-control" value="8">
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Artesano</label>
+                            <select class="form-select">
+                                <option value="">— Sin asignar —</option>
+                                <option selected>Don Rufino Méndez</option>
+                                <option>Doña Catalina García</option>
+                            </select>
+                        </section>
+                        <section class="col-12">
+                            <label class="form-label fw-semibold">Descripción</label>
+                            <textarea class="form-control" rows="3">Teñido con grana cochinilla.</textarea>
+                        </section>
+                        <section class="col-12">
+                            <label class="form-label fw-semibold">URL de imagen</label>
+                            <input type="url" class="form-control" placeholder="https://…">
+                        </section>
+                    </section>
+                </section>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-barro btn-sm rounded-pill px-4"> Guardar cambios</button>
+                </footer>
+            </article>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalNuevoArtesano" tabindex="-1" aria-labelledby="lblNuevoArtesano" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <article class="modal-content">
+                <header class="modal-header agave">
+                    <h5 class="modal-title" id="lblNuevoArtesano"> Agregar Artesano</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </header>
+                <section class="modal-body">
+                    <section class="row g-3">
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold">Nombre completo <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Ej. Don Rufino Méndez">
+                        </section>
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold">Comunidad / Municipio <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Ej. Tlacolula de Matamoros">
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Especialidad <span class="text-danger">*</span></label>
+                            <select class="form-select">
+                                <option value="">— Seleccionar —</option>
+                                <option>Textiles</option>
+                                <option>Mezcal</option>
+                                <option>Cerámica</option>
+                                <option>Joyería</option>
+                                <option>Alimentos</option>
+                                <option>Madera</option>
+                            </select>
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Calificación (0–5)</label>
+                            <input type="number" class="form-control" min="0" max="5" step="0.1" placeholder="4.8">
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Años en la red</label>
+                            <input type="number" class="form-control" min="0" placeholder="0">
+                        </section>
+                        <section class="col-12">
+                            <label class="form-label fw-semibold">Biografía / Historia</label>
+                            <textarea class="form-control" rows="3" placeholder="Historia del artesano, técnicas, reconocimientos…"></textarea>
+                        </section>
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold">Correo de contacto</label>
+                            <input type="email" class="form-control" placeholder="artesano@ejemplo.com">
+                        </section>
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold">URL de foto de perfil</label>
+                            <input type="url" class="form-control" placeholder="https://…">
+                        </section>
+                    </section>
+                </section>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-agave btn-sm rounded-pill px-4">Guardar</button>
+                </footer>
+            </article>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalEditarArtesano" tabindex="-1" aria-labelledby="lblEditarArtesano" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <article class="modal-content">
+                <header class="modal-header agave">
+                    <h5 class="modal-title" id="lblEditarArtesano"> Editar Artesano</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </header>
+                <section class="modal-body">
+                    <section class="row g-3">
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold">Nombre completo <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" value="Don Rufino Méndez">
+                        </section>
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold">Comunidad / Municipio <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" value="Tlacolula de Matamoros">
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Especialidad <span class="text-danger">*</span></label>
+                            <select class="form-select">
+                                <option value="">— Seleccionar —</option>
+                                <option>Textiles</option>
+                                <option selected>Mezcal</option>
+                                <option>Cerámica</option>
+                                <option>Joyería</option>
+                                <option>Alimentos</option>
+                                <option>Madera</option>
+                            </select>
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Calificación (0–5)</label>
+                            <input type="number" class="form-control" value="4.8" min="0" max="5" step="0.1">
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold">Años en la red</label>
+                            <input type="number" class="form-control" value="5" min="0">
+                        </section>
+                        <section class="col-12">
+                            <label class="form-label fw-semibold">Biografía / Historia</label>
+                            <textarea class="form-control" rows="3">Maestro mezcalero con 35 años de experiencia. Destila en olla de barro con maguey espadín y tobalá cultivado en sus tierras.</textarea>
+                        </section>
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold">Correo de contacto</label>
+                            <input type="email" class="form-control" value="rufino@oaxacamarket.mx">
+                        </section>
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold">URL de foto de perfil</label>
+                            <input type="url" class="form-control" placeholder="https://…">
+                        </section>
+                    </section>
+                </section>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-agave btn-sm rounded-pill px-4"> Guardar cambios</button>
+                </footer>
+            </article>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="lblEliminar" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <article class="modal-content">
+                <header class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="lblEliminar"> Confirmar eliminación</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </header>
+                <section class="modal-body">
+                    <p class="mb-0">¿Estás seguro de que deseas eliminar este registro? Esta acción no se puede deshacer.</p>
+                </section>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger btn-sm rounded-pill px-4"> Sí, eliminar</button>
+                </footer>
+            </article>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OaxacaMarket — Pago</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-barro: #c2593b;
+            --color-agave: #5a7d5c;
+        }
+
+        .bg-barro  { background-color: var(--color-barro) !important; }
+        .bg-agave  { background-color: var(--color-agave) !important; }
+        .text-barro { color: var(--color-barro) !important; }
+
+        .btn-barro {
+            background-color: var(--color-barro);
+            border-color: var(--color-barro);
+            color: #fff;
+        }
+        .btn-barro:hover {
+            background-color: #a84830;
+            border-color: #a84830;
+            color: #fff;
+        }
+        .btn-agave {
+            background-color: var(--color-agave);
+            border-color: var(--color-agave);
+            color: #fff;
+        }
+        .btn-agave:hover {
+            background-color: #486449;
+            border-color: #486449;
+            color: #fff;
+        }
+
+        .resumen-card {
+            border-left: 4px solid var(--color-barro);
+        }
+
+        .metodo-pago input[type="radio"] {
+            accent-color: var(--color-barro);
+        }
+
+        .metodo-pago label {
+            cursor: pointer;
+        }
+
+        .step-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--color-barro);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .85rem;
+            flex-shrink: 0;
+        }
+
+        .step-badge.agave {
+            background-color: var(--color-agave);
+        }
+
+        .step-badge.muted {
+            background-color: #adb5bd;
+        }
+
+        .producto-resumen img,
+        .producto-resumen .img-placeholder {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: .4rem;
+            background: #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .7rem;
+            color: #6c757d;
+            flex-shrink: 0;
+        }
+
+        .divider-total {
+            border-top: 2px solid var(--color-barro);
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand navbar-dark bg-barro shadow">
+        <section class="container">
+            <a class="navbar-brand fw-bold" href="#">OaxacaMarket</a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="principal.html">Catálogo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="productores.html">Productores</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="crud.html">Agregar</a>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link text-light">Usuario</span>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-warning" href="index.html">Cerrar Sesión</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">🛒 (3)</a>
+                </li>
+            </ul>
+        </section>
+    </nav>
+
+    <header class="bg-agave text-white text-center py-5">
+        <section class="container">
+            <h1 class="display-5 fw-bold">Finalizar Compra</h1>
+            <p class="lead text-white-50">Completa tu pedido de productos artesanales oaxaqueños.</p>
+        </section>
+    </header>
+
+    <section class="bg-white border-bottom py-3">
+        <section class="container">
+            <section class="d-flex align-items-center justify-content-center gap-3 flex-wrap">
+
+                <section class="d-flex align-items-center gap-2">
+                    <span class="step-badge agave">✓</span>
+                    <span class="small fw-semibold text-agave" style="color:var(--color-agave)">Carrito</span>
+                </section>
+
+                <span class="text-muted">──────</span>
+
+                <section class="d-flex align-items-center gap-2">
+                    <span class="step-badge">2</span>
+                    <span class="small fw-semibold">Envío</span>
+                </section>
+
+                <span class="text-muted">──────</span>
+
+                <section class="d-flex align-items-center gap-2">
+                    <span class="step-badge muted">3</span>
+                    <span class="small text-muted">Pago</span>
+                </section>
+
+                <span class="text-muted">──────</span>
+
+                <section class="d-flex align-items-center gap-2">
+                    <span class="step-badge muted">4</span>
+                    <span class="small text-muted">Confirmación</span>
+                </section>
+
+            </section>
+        </section>
+    </section>
+
+    <main class="container my-4">
+        <section class="row g-4">
+
+            <section class="col-lg-7">
+
+                <section class="bg-white rounded shadow-sm border p-4 mb-4">
+                    <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2">
+                        <span class="step-badge" style="width:26px;height:26px;font-size:.75rem;">1</span>
+                        Datos de Envío
+                    </h2>
+                    <section class="row g-3">
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold small">Nombre <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" placeholder="Ej. María">
+                        </section>
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold small">Apellido <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" placeholder="Ej. López">
+                        </section>
+                        <section class="col-12">
+                            <label class="form-label fw-semibold small">Correo electrónico <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control form-control-sm" placeholder="correo@ejemplo.com">
+                        </section>
+                        <section class="col-md-8">
+                            <label class="form-label fw-semibold small">Dirección <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" placeholder="Calle, número, colonia">
+                        </section>
+                        <section class="col-md-4">
+                            <label class="form-label fw-semibold small">Código Postal <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" placeholder="00000">
+                        </section>
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold small">Ciudad <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" placeholder="Ej. Oaxaca de Juárez">
+                        </section>
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold small">Estado <span class="text-danger">*</span></label>
+                            <select class="form-select form-select-sm">
+                                <option value="">— Seleccionar —</option>
+                                <option selected>Oaxaca</option>
+                                <option>Ciudad de México</option>
+                                <option>Jalisco</option>
+                                <option>Nuevo León</option>
+                                <option>Puebla</option>
+                                <option>Veracruz</option>
+                            </select>
+                        </section>
+                        <section class="col-12">
+                            <label class="form-label fw-semibold small">Teléfono de contacto</label>
+                            <input type="tel" class="form-control form-control-sm" placeholder="(000) 000-0000">
+                        </section>
+                    </section>
+                </section>
+
+                <section class="bg-white rounded shadow-sm border p-4 mb-4">
+                    <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2">
+                        <span class="step-badge" style="width:26px;height:26px;font-size:.75rem;">2</span>
+                        Método de Envío
+                    </h2>
+                    <section class="metodo-pago d-flex flex-column gap-2">
+                        <label class="d-flex align-items-center gap-3 border rounded p-3 bg-light">
+                            <input type="radio" name="envio" value="estandar" checked>
+                            <section class="flex-grow-1">
+                                <span class="fw-semibold small d-block">Envío Estándar</span>
+                                <span class="text-muted small">5–7 días hábiles</span>
+                            </section>
+                            <span class="fw-bold text-barro small">$99 MXN</span>
+                        </label>
+                        <label class="d-flex align-items-center gap-3 border rounded p-3 bg-light">
+                            <input type="radio" name="envio" value="express">
+                            <section class="flex-grow-1">
+                                <span class="fw-semibold small d-block">Envío Express</span>
+                                <span class="text-muted small">2–3 días hábiles</span>
+                            </section>
+                            <span class="fw-bold text-barro small">$199 MXN</span>
+                        </label>
+                        <label class="d-flex align-items-center gap-3 border rounded p-3 bg-light">
+                            <input type="radio" name="envio" value="gratis">
+                            <section class="flex-grow-1">
+                                <span class="fw-semibold small d-block">Envío Gratis</span>
+                                <span class="text-muted small">En compras mayores a $2,000 MXN · 7–10 días</span>
+                            </section>
+                            <span class="fw-bold text-agave small" style="color:var(--color-agave)">$0 MXN</span>
+                        </label>
+                    </section>
+                </section>
+
+                <section class="bg-white rounded shadow-sm border p-4 mb-4">
+                    <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2">
+                        <span class="step-badge" style="width:26px;height:26px;font-size:.75rem;">3</span>
+                        Método de Pago
+                    </h2>
+
+                    <section class="metodo-pago d-flex flex-column gap-2 mb-4">
+                        <label class="d-flex align-items-center gap-3 border rounded p-3 bg-light">
+                            <input type="radio" name="pago" value="tarjeta" checked>
+                            <span class="fw-semibold small">💳 Tarjeta de crédito / débito</span>
+                        </label>
+                        <label class="d-flex align-items-center gap-3 border rounded p-3 bg-light">
+                            <input type="radio" name="pago" value="transferencia">
+                            <span class="fw-semibold small">🏦 Transferencia bancaria (SPEI)</span>
+                        </label>
+                        <label class="d-flex align-items-center gap-3 border rounded p-3 bg-light">
+                            <input type="radio" name="pago" value="oxxo">
+                            <span class="fw-semibold small">🏪 Pago en OXXO</span>
+                        </label>
+                        <label class="d-flex align-items-center gap-3 border rounded p-3 bg-light">
+                            <input type="radio" name="pago" value="paypal">
+                            <span class="fw-semibold small">🅿️ PayPal</span>
+                        </label>
+                    </section>
+
+                    <section class="row g-3">
+                        <section class="col-12">
+                            <label class="form-label fw-semibold small">Número de tarjeta <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" placeholder="0000 0000 0000 0000" maxlength="19">
+                        </section>
+                        <section class="col-md-6">
+                            <label class="form-label fw-semibold small">Nombre en la tarjeta <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" placeholder="Como aparece en la tarjeta">
+                        </section>
+                        <section class="col-md-3">
+                            <label class="form-label fw-semibold small">Vencimiento <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" placeholder="MM/AA" maxlength="5">
+                        </section>
+                        <section class="col-md-3">
+                            <label class="form-label fw-semibold small">CVV <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" placeholder="000" maxlength="4">
+                        </section>
+                    </section>
+
+                </section>
+
+                <section class="bg-white rounded shadow-sm border p-4 mb-4">
+                    <h2 class="h6 fw-bold mb-3"> Cupón de descuento</h2>
+                    <form class="d-flex gap-2" role="form">
+                        <input
+                            type="text"
+                            class="form-control form-control-sm rounded-start-pill"
+                            placeholder="Ingresa tu código…"
+                        >
+                        <button type="submit" class="btn btn-sm btn-barro rounded-end-pill px-4">Aplicar</button>
+                    </form>
+                </section>
+
+            </section>
+
+            <aside class="col-lg-5">
+                <section class="bg-white rounded shadow-sm border p-4 sticky-top" style="top:1rem;">
+
+                    <h2 class="h6 fw-bold mb-3">🛒 Resumen del Pedido</h2>
+
+                    <section class="d-flex flex-column gap-3 mb-3">
+
+                        <section class="d-flex align-items-center gap-3 producto-resumen">
+                            <div class="img-placeholder text-center">Foto</div>
+                            <section class="flex-grow-1">
+                                <p class="mb-0 fw-semibold small">Tapete de Lana Natural</p>
+                                <p class="mb-0 text-muted small">Don Rufino Méndez · ×1</p>
+                            </section>
+                            <span class="fw-bold text-barro small">$1,500 MXN</span>
+                        </section>
+
+                        <section class="d-flex align-items-center gap-3 producto-resumen">
+                            <div class="img-placeholder text-center">Foto</div>
+                            <section class="flex-grow-1">
+                                <p class="mb-0 fw-semibold small">Mezcal Artesanal</p>
+                                <p class="mb-0 text-muted small">Don Rufino Méndez · ×2</p>
+                            </section>
+                            <span class="fw-bold text-barro small">$1,700 MXN</span>
+                        </section>
+
+                        <section class="d-flex align-items-center gap-3 producto-resumen">
+                            <div class="img-placeholder text-center">Foto</div>
+                            <section class="flex-grow-1">
+                                <p class="mb-0 fw-semibold small">Jarra de Barro Negro</p>
+                                <p class="mb-0 text-muted small">Doña Catalina García · ×1</p>
+                            </section>
+                            <span class="fw-bold text-barro small">$680 MXN</span>
+                        </section>
+
+                    </section>
+
+                    <hr>
+
+                    <section class="d-flex flex-column gap-2 small mb-2">
+                        <section class="d-flex justify-content-between">
+                            <span class="text-muted">Subtotal</span>
+                            <span>$3,880 MXN</span>
+                        </section>
+                        <section class="d-flex justify-content-between">
+                            <span class="text-muted">Envío</span>
+                            <span>$99 MXN</span>
+                        </section>
+                        <section class="d-flex justify-content-between">
+                            <span class="text-muted">Descuento</span>
+                            <span class="text-success">— $0 MXN</span>
+                        </section>
+                        <section class="d-flex justify-content-between">
+                            <span class="text-muted">IVA (16%)</span>
+                            <span>$637 MXN</span>
+                        </section>
+                    </section>
+
+                    <section class="divider-total pt-2 mt-2 d-flex justify-content-between fw-bold">
+                        <span>Total</span>
+                        <span class="text-barro fs-5">$4,616 MXN</span>
+                    </section>
+
+                    <section class="d-grid mt-4">
+                        <a href="#" class="btn btn-barro rounded-pill py-2 fw-semibold">
+                             Confirmar y Pagar
+                        </a>
+                    </section>
+
+                    <p class="text-center text-muted small mt-3 mb-0">
+                         Pago seguro con cifrado SSL. Tus datos están protegidos.
+                    </p>
+
+                    <hr>
+
+                    <section class="d-flex flex-column gap-2 small text-muted">
+                        <section class="d-flex align-items-center gap-2">
+                            <span>✅</span> Comercio justo — el artesano recibe el 100%
+                        </section>
+                        <section class="d-flex align-items-center gap-2">
+                            <span>🔄</span> Devoluciones en 30 días
+                        </section>
+                        <section class="d-flex align-items-center gap-2">
+                            <span>📦</span> Empaque artesanal y sustentable
+                        </section>
+                    </section>
+
+                </section>
+            </aside>
+
+        </section>
+    </main>
+
+    <section class="bg-barro text-white text-center py-5">
+        <section class="container">
+            <h2 class="fw-bold mb-2">¿Tienes dudas sobre tu pedido?</h2>
+            <p class="text-white-50 mb-4">Nuestro equipo está disponible para ayudarte en todo momento.</p>
+            <a href="#" class="btn btn-light btn-lg rounded-pill px-5">Contactar soporte</a>
+        </section>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <p class="mb-0">&copy; 2026 OaxacaMarket - Comercialización Local</p>
+        <small>Oaxaca de Juárez, Oaxaca.</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
