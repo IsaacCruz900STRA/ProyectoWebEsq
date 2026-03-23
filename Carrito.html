@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OaxacaMarket — Carrito</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-barro: #c2593b;
+            --color-agave: #5a7d5c;
+        }
+
+        body { background-color: #f8f5f2; }
+
+        .bg-barro  { background-color: var(--color-barro) !important; }
+        .bg-agave  { background-color: var(--color-agave) !important; }
+        .text-barro { color: var(--color-barro) !important; }
+        .text-agave { color: var(--color-agave) !important; }
+
+        .btn-barro {
+            background-color: var(--color-barro);
+            border-color: var(--color-barro);
+            color: #fff;
+        }
+        .btn-barro:hover {
+            background-color: #a84830;
+            border-color: #a84830;
+            color: #fff;
+        }
+        .btn-agave {
+            background-color: var(--color-agave);
+            border-color: var(--color-agave);
+            color: #fff;
+        }
+        .btn-agave:hover {
+            background-color: #486449;
+            border-color: #486449;
+            color: #fff;
+        }
+        .btn-outline-barro {
+            border-color: var(--color-barro);
+            color: var(--color-barro);
+            background: transparent;
+        }
+        .btn-outline-barro:hover {
+            background-color: var(--color-barro);
+            color: #fff;
+        }
+
+        .step-badge {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background-color: var(--color-barro);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .85rem;
+            flex-shrink: 0;
+        }
+        .step-badge.agave { background-color: var(--color-agave); }
+        .step-badge.muted { background-color: #adb5bd; }
+
+        /* Tarjeta de producto */
+        .cart-item {
+            background: #fff;
+            border: 1px solid #e8e0d8;
+            border-radius: .75rem;
+            padding: 1rem 1.25rem;
+            transition: box-shadow .2s;
+        }
+        .cart-item:hover { box-shadow: 0 4px 16px rgba(194,89,59,.1); }
+
+        .cart-item .img-placeholder,
+        .cart-item img {
+            width: 80px; height: 80px;
+            border-radius: .5rem;
+            object-fit: cover;
+            background: #ede8e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .75rem;
+            color: #999;
+            flex-shrink: 0;
+            font-style: italic;
+        }
+
+        /* Contador cantidad */
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #dee2e6;
+            border-radius: 2rem;
+            overflow: hidden;
+            background: #f8f5f2;
+        }
+        .qty-btn {
+            width: 32px; height: 32px;
+            border: none;
+            background: transparent;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-barro);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background .15s;
+        }
+        .qty-btn:hover { background: #f1e9e4; }
+        .qty-display {
+            min-width: 32px;
+            text-align: center;
+            font-weight: 600;
+            font-size: .9rem;
+        }
+
+        /* Botón eliminar */
+        .btn-delete {
+            border: none; background: transparent;
+            color: #adb5bd; font-size: 1.1rem;
+            cursor: pointer; transition: color .2s;
+            line-height: 1;
+        }
+        .btn-delete:hover { color: #dc3545; }
+
+        /* Resumen lateral */
+        .resumen-card {
+            background: #fff;
+            border: 1px solid #e8e0d8;
+            border-radius: .75rem;
+            padding: 1.5rem;
+        }
+        .divider-total { border-top: 2px solid var(--color-barro); }
+
+        /* Cupón */
+        .cupon-input { border-radius: 2rem 0 0 2rem !important; border-right: none; }
+        .cupon-btn   { border-radius: 0 2rem 2rem 0 !important; }
+
+        /* Carrito vacío */
+        #empty-cart { display: none; }
+
+        /* Toast */
+        .toast-barro { background-color: var(--color-barro); color: #fff; }
+
+        /* Animación eliminar fila */
+        .removing {
+            animation: fadeSlideOut .35s ease forwards;
+        }
+        @keyframes fadeSlideOut {
+            to { opacity: 0; transform: translateX(30px); max-height: 0; padding: 0; margin: 0; overflow: hidden; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand navbar-dark bg-barro shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">OaxacaMarket</a>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="principal.html">Catálogo</a></li>
+                <li class="nav-item"><a class="nav-link" href="productores.html">Productores</a></li>
+                <li class="nav-item"><a class="nav-link" href="crud.html">Agregar</a></li>
+                <li class="nav-item"><span class="nav-link text-light">Usuario</span></li>
+                <li class="nav-item"><a class="nav-link text-warning" href="index.html">Cerrar Sesión</a></li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="carrito.html">
+                        🛒 (<span id="nav-count">3</span>)
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="bg-agave text-white text-center py-5">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Mi Carrito</h1>
+            <p class="lead text-white-50">Revisa tus productos antes de continuar al pago.</p>
+        </div>
+    </header>
+
+    <!-- STEPPER -->
+    <section class="bg-white border-bottom py-3">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-center gap-3 flex-wrap">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="step-badge">1</span>
+                    <span class="small fw-semibold" style="color:var(--color-barro)">Carrito</span>
+                </div>
+                <span class="text-muted">──────</span>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="step-badge muted">2</span>
+                    <span class="small text-muted">Envío</span>
+                </div>
+                <span class="text-muted">──────</span>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="step-badge muted">3</span>
+                    <span class="small text-muted">Pago</span>
+                </div>
+                <span class="text-muted">──────</span>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="step-badge muted">4</span>
+                    <span class="small text-muted">Confirmación</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="container my-4">
+        <div class="row g-4">
+
+            <!-- COLUMNA PRODUCTOS -->
+            <div class="col-lg-7">
+
+                <!-- Encabezado columna -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h6 fw-bold mb-0">
+                        Productos en tu carrito
+                        <span class="badge bg-barro ms-1" id="item-count-badge">3</span>
+                    </h2>
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill" id="btn-clear-all">
+                        🗑 Vaciar carrito
+                    </button>
+                </div>
+
+                <!-- LISTA DE PRODUCTOS -->
+                <div class="d-flex flex-column gap-3" id="cart-list">
+
+                    <!-- Item 1 -->
+                    <div class="cart-item" data-id="1" data-price="1500" data-name="Tapete de Lana Natural">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="img-placeholder text-center">Foto</div>
+                            <div class="flex-grow-1">
+                                <p class="mb-0 fw-semibold">Tapete de Lana Natural</p>
+                                <p class="mb-1 text-muted small">Don Rufino Méndez</p>
+                                <span class="badge bg-light text-muted border small">Artesanía textil</span>
+                            </div>
+                            <div class="d-flex flex-column align-items-end gap-2">
+                                <button class="btn-delete" title="Eliminar" onclick="removeItem(this)">✕</button>
+                                <span class="fw-bold text-barro item-total">$1,500 MXN</span>
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                                    <span class="qty-display" data-unit="1500">1</span>
+                                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="cart-item" data-id="2" data-price="850" data-name="Mezcal Artesanal">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="img-placeholder text-center">Foto</div>
+                            <div class="flex-grow-1">
+                                <p class="mb-0 fw-semibold">Mezcal Artesanal</p>
+                                <p class="mb-1 text-muted small">Don Rufino Méndez</p>
+                                <span class="badge bg-light text-muted border small">Bebidas</span>
+                            </div>
+                            <div class="d-flex flex-column align-items-end gap-2">
+                                <button class="btn-delete" title="Eliminar" onclick="removeItem(this)">✕</button>
+                                <span class="fw-bold text-barro item-total">$1,700 MXN</span>
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                                    <span class="qty-display" data-unit="850">2</span>
+                                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="cart-item" data-id="3" data-price="680" data-name="Jarra de Barro Negro">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="img-placeholder text-center">Foto</div>
+                            <div class="flex-grow-1">
+                                <p class="mb-0 fw-semibold">Jarra de Barro Negro</p>
+                                <p class="mb-1 text-muted small">Doña Catalina García</p>
+                                <span class="badge bg-light text-muted border small">Cerámica</span>
+                            </div>
+                            <div class="d-flex flex-column align-items-end gap-2">
+                                <button class="btn-delete" title="Eliminar" onclick="removeItem(this)">✕</button>
+                                <span class="fw-bold text-barro item-total">$680 MXN</span>
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                                    <span class="qty-display" data-unit="680">1</span>
+                                    <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CARRITO VACÍO -->
+                <div id="empty-cart" class="text-center py-5">
+                    <div style="font-size: 4rem;">🛒</div>
+                    <h3 class="fw-bold mt-3 text-muted">Tu carrito está vacío</h3>
+                    <p class="text-muted">Explora nuestro catálogo y agrega productos artesanales.</p>
+                    <a href="principal.html" class="btn btn-barro rounded-pill px-5 mt-2">
+                        Ver Catálogo
+                    </a>
+                </div>
+
+                <!-- BOTÓN AGREGAR MÁS -->
+                <div class="mt-4 d-flex gap-2 flex-wrap" id="add-more-section">
+                    <a href="principal.html" class="btn btn-outline-barro rounded-pill">
+                        ＋ Agregar más productos
+                    </a>
+                    <a href="principal.html" class="btn btn-outline-secondary rounded-pill">
+                        ← Seguir comprando
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- RESUMEN LATERAL -->
+            <aside class="col-lg-5">
+                <div class="resumen-card sticky-top" style="top: 1rem;">
+
+                    <h2 class="h6 fw-bold mb-3">📋 Resumen del Pedido</h2>
+
+                    <!-- Cupón -->
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Cupón de descuento</label>
+                        <div class="d-flex">
+                            <input
+                                type="text"
+                                id="cupon-input"
+                                class="form-control form-control-sm cupon-input"
+                                placeholder="Ingresa tu código…"
+                            >
+                            <button class="btn btn-sm btn-barro cupon-btn px-3" onclick="aplicarCupon()">
+                                Aplicar
+                            </button>
+                        </div>
+                        <p class="small text-success mt-1 mb-0" id="cupon-msg" style="display:none;"></p>
+                    </div>
+
+                    <hr>
+
+                    <!-- Desglose -->
+                    <div class="d-flex flex-column gap-2 small mb-2">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Subtotal (<span id="total-items">3</span> productos)</span>
+                            <span id="subtotal-display">$3,880 MXN</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Descuento cupón</span>
+                            <span class="text-success" id="descuento-display">— $0 MXN</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Envío (se calcula en siguiente paso)</span>
+                            <span class="text-muted">—</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">IVA (16%)</span>
+                            <span id="iva-display">$621 MXN</span>
+                        </div>
+                    </div>
+
+                    <div class="divider-total pt-2 mt-2 d-flex justify-content-between fw-bold">
+                        <span>Total estimado</span>
+                        <span class="text-barro fs-5" id="total-display">$4,501 MXN</span>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <a href="pago.html" class="btn btn-barro rounded-pill py-2 fw-semibold" id="btn-checkout">
+                            Continuar al Pago →
+                        </a>
+                    </div>
+
+                    <p class="text-center text-muted small mt-3 mb-0">
+                        🔒 Pago seguro con cifrado SSL
+                    </p>
+
+                    <hr>
+
+                    <div class="d-flex flex-column gap-2 small text-muted">
+                        <div class="d-flex align-items-center gap-2">
+                            <span>✅</span> Comercio justo — el artesano recibe el 100%
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span>🔄</span> Devoluciones en 30 días
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span>📦</span> Empaque artesanal y sustentable
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- CTA SOPORTE -->
+    <section class="bg-barro text-white text-center py-5">
+        <div class="container">
+            <h2 class="fw-bold mb-2">¿Tienes dudas sobre tu pedido?</h2>
+            <p class="text-white-50 mb-4">Nuestro equipo está disponible para ayudarte en todo momento.</p>
+            <a href="#" class="btn btn-light btn-lg rounded-pill px-5">Contactar soporte</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white text-center py-4">
+        <p class="mb-0">&copy; 2026 OaxacaMarket - Comercialización Local</p>
+        <small>Oaxaca de Juárez, Oaxaca.</small>
+    </footer>
+
+    <!-- TOAST notificación -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+        <div id="toast-msg" class="toast align-items-center text-white border-0" role="alert" style="background:var(--color-agave);">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="toast-text">Producto eliminado</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ── Cupones válidos ──────────────────────────────────────────
+        const CUPONES = {
+            'OAXACA10':  { pct: 10, label: '10% de descuento aplicado 🎉' },
+            'ARTESANO':  { pct: 15, label: '15% de descuento especial aplicado 🎉' },
+            'BIENVENIDO':{ pct: 5,  label: '5% de descuento de bienvenida aplicado 🎉' },
+        };
+        let cuponActivo = 0; // porcentaje de descuento activo
+
+        // ── Utilidades ───────────────────────────────────────────────
+        function showToast(msg, color = 'var(--color-agave)') {
+            const el = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = msg;
+            el.style.background = color;
+            bootstrap.Toast.getOrCreateInstance(el, { delay: 2500 }).show();
+        }
+
+        function formatMXN(n) {
+            return '$' + n.toLocaleString('es-MX') + ' MXN';
+        }
+
+        // ── Recalcular totales ───────────────────────────────────────
+        function recalcular() {
+            const items = document.querySelectorAll('#cart-list .cart-item');
+            let subtotal = 0;
+            let count = 0;
+
+            items.forEach(item => {
+                const qty    = parseInt(item.querySelector('.qty-display').textContent);
+                const unit   = parseInt(item.querySelector('.qty-display').dataset.unit);
+                const linea  = qty * unit;
+                subtotal += linea;
+                count    += qty;
+                item.querySelector('.item-total').textContent = formatMXN(linea);
+            });
+
+            const descuento = Math.round(subtotal * cuponActivo / 100);
+            const base      = subtotal - descuento;
+            const iva       = Math.round(base * 0.16);
+            const total     = base + iva;
+
+            document.getElementById('subtotal-display').textContent  = formatMXN(subtotal);
+            document.getElementById('descuento-display').textContent = '— ' + formatMXN(descuento);
+            document.getElementById('iva-display').textContent       = formatMXN(iva);
+            document.getElementById('total-display').textContent     = formatMXN(total);
+            document.getElementById('total-items').textContent       = count;
+
+            // Badge nav
+            document.getElementById('nav-count').textContent       = items.length;
+            document.getElementById('item-count-badge').textContent = items.length;
+
+            // Carrito vacío
+            const empty = document.getElementById('empty-cart');
+            const addMore = document.getElementById('add-more-section');
+            const btnCheckout = document.getElementById('btn-checkout');
+
+            if (items.length === 0) {
+                empty.style.display = 'block';
+                if (addMore) addMore.style.display = 'none';
+                btnCheckout.classList.add('disabled');
+                btnCheckout.setAttribute('aria-disabled', 'true');
+            } else {
+                empty.style.display = 'none';
+                if (addMore) addMore.style.display = 'flex';
+                btnCheckout.classList.remove('disabled');
+                btnCheckout.removeAttribute('aria-disabled');
+            }
+        }
+
+        // ── Cambiar cantidad ─────────────────────────────────────────
+        function changeQty(btn, delta) {
+            const qtyEl = btn.closest('.qty-control').querySelector('.qty-display');
+            let qty = parseInt(qtyEl.textContent) + delta;
+            if (qty < 1) qty = 1;
+            if (qty > 99) qty = 99;
+            qtyEl.textContent = qty;
+            recalcular();
+        }
+
+        // ── Eliminar producto ────────────────────────────────────────
+        function removeItem(btn) {
+            const item = btn.closest('.cart-item');
+            const name = item.dataset.name;
+            item.classList.add('removing');
+            item.addEventListener('animationend', () => {
+                item.remove();
+                recalcular();
+                showToast(`"${name}" eliminado del carrito`, 'var(--color-barro)');
+            }, { once: true });
+        }
+
+        // ── Vaciar carrito ───────────────────────────────────────────
+        document.getElementById('btn-clear-all').addEventListener('click', () => {
+            const items = document.querySelectorAll('#cart-list .cart-item');
+            if (items.length === 0) return;
+            if (!confirm('¿Seguro que deseas vaciar tu carrito?')) return;
+            items.forEach(item => item.remove());
+            recalcular();
+            showToast('Carrito vaciado', 'var(--color-barro)');
+        });
+
+        // ── Aplicar cupón ────────────────────────────────────────────
+        function aplicarCupon() {
+            const codigo = document.getElementById('cupon-input').value.trim().toUpperCase();
+            const msgEl  = document.getElementById('cupon-msg');
+
+            if (!codigo) {
+                msgEl.style.display = 'block';
+                msgEl.className = 'small text-danger mt-1 mb-0';
+                msgEl.textContent = 'Ingresa un código de cupón.';
+                return;
+            }
+
+            if (CUPONES[codigo]) {
+                cuponActivo = CUPONES[codigo].pct;
+                msgEl.style.display = 'block';
+                msgEl.className = 'small text-success mt-1 mb-0';
+                msgEl.textContent = CUPONES[codigo].label;
+                recalcular();
+                showToast(CUPONES[codigo].label, 'var(--color-agave)');
+            } else {
+                cuponActivo = 0;
+                msgEl.style.display = 'block';
+                msgEl.className = 'small text-danger mt-1 mb-0';
+                msgEl.textContent = 'Código no válido. Intenta con OAXACA10 o ARTESANO.';
+                recalcular();
+            }
+        }
+
+        // ── Enter en campo cupón ─────────────────────────────────────
+        document.getElementById('cupon-input').addEventListener('keydown', e => {
+            if (e.key === 'Enter') aplicarCupon();
+        });
+
+        // ── Inicializar ──────────────────────────────────────────────
+        recalcular();
+    </script>
+</body>
+</html>
